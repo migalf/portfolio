@@ -37,6 +37,27 @@ export function countByDiscipline<T extends Categorized>(
 	);
 }
 
+export interface Neighbors<T> {
+	/** The next-newer entry, or null if this is the newest. */
+	readonly newer: T | null;
+	/** The next-older entry, or null if this is the oldest. */
+	readonly older: T | null;
+}
+
+/** Chronological neighbours of entry `id`, for "newer / older project" links. */
+export function findNeighbors<T extends Dated & { readonly id: string }>(
+	entries: readonly T[],
+	id: string,
+): Neighbors<T> {
+	const newest = sortByNewest(entries);
+	const index = newest.findIndex((e) => e.id === id);
+	if (index === -1) return { newer: null, older: null };
+	return {
+		newer: newest[index - 1] ?? null,
+		older: newest[index + 1] ?? null,
+	};
+}
+
 /**
  * Up to `limit` entries for the homepage's featured slots: featured ones first
  * (newest first), then padded with the newest non-featured ones so a slot is

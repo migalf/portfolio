@@ -1,8 +1,58 @@
 ---
-import Hero from '../components/Hero.astro';
+import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Not Found" description="404 Error — this page was not found">
-	<Hero title="Page Not Found" tagline="Not found" />
+<BaseLayout title="Not found | Michael Frye" description="404: this page was not found.">
+	<main class="wrapper">
+		<PageHeader
+			eyebrow="404"
+			title="This page doesn't exist."
+			lead="The link may be broken, or the page may have moved."
+		>
+			<div class="links">
+				<a class="primary" href="/">Back to home <span aria-hidden="true">→</span></a>
+				<a class="secondary" href="/work/">See my work</a>
+			</div>
+		</PageHeader>
+	</main>
 </BaseLayout>
+
+<style>
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem 1.75rem;
+		margin-top: 1rem;
+	}
+
+	.primary,
+	.secondary {
+		font-size: var(--text-sm);
+		font-weight: 500;
+		text-decoration: none;
+		transition:
+			color var(--duration-fast) ease-out,
+			border-color var(--duration-fast) ease-out;
+	}
+
+	.primary {
+		padding: 0.7rem 1.25rem;
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius-pill);
+		color: var(--color-text);
+	}
+
+	.primary:hover {
+		border-color: var(--color-accent);
+	}
+
+	.secondary {
+		color: var(--color-text-muted);
+	}
+
+	.secondary:hover {
+		color: var(--color-text);
+	}
+</style>

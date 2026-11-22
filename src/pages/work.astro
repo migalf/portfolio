@@ -1,34 +1,52 @@
 ---
 import { getCollection } from 'astro:content';
 import ContactCTA from '../components/ContactCTA.astro';
-import Grid from '../components/Grid.astro';
-import Hero from '../components/Hero.astro';
-import PortfolioPreview from '../components/PortfolioPreview.astro';
+import FeaturedCard from '../components/FeaturedCard.astro';
+import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { sortByNewest } from '../lib/work';
 
 const projects = sortByNewest(await getCollection('work'));
+const countLabel = `${projects.length} ${projects.length === 1 ? 'project' : 'projects'}`;
 ---
 
 <BaseLayout
-	title="My Work | Michael Frye"
-	description="Projects by Michael Frye in AI, machine learning, and systems"
+	title="Work | Michael Frye"
+	description="Projects by Michael Frye in machine learning, distributed systems, math, and infrastructure."
 >
-	<div class="stack gap-20">
-		<main class="wrapper stack gap-8">
-			<Hero
-				title="My Work"
-				tagline="See my most recent projects below to get an idea of my past experience."
-				align="start"
-			/>
-			<Grid variant="offset">
-				{projects.map((project) => (
+	<main class="wrapper">
+		<PageHeader
+			eyebrow={`Work · ${countLabel}`}
+			title="Things I've built"
+			lead="Projects across machine learning, distributed systems, mathematical modeling, and infrastructure, newest first."
+		/>
+
+		<ul class="work-grid reveal-stagger" role="list">
+			{
+				projects.map((project) => (
 					<li>
-						<PortfolioPreview project={project} />
+						<FeaturedCard project={project} />
 					</li>
-				))}
-			</Grid>
-		</main>
-		<ContactCTA />
-	</div>
+				))
+			}
+		</ul>
+	</main>
+
+	<ContactCTA />
 </BaseLayout>
+
+<style>
+	.work-grid {
+		display: grid;
+		gap: 1.25rem;
+		list-style: none;
+		padding: 0;
+	}
+
+	@media (min-width: 50em) {
+		.work-grid {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 1.5rem;
+		}
+	}
+</style>

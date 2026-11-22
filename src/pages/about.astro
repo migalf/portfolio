@@ -1,183 +1,299 @@
 ---
 import ContactCTA from '../components/ContactCTA.astro';
-import Hero from '../components/Hero.astro';
+import Highlights from '../components/Highlights.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { HEADSHOT } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+/** Rendered as a chip list; kept as one string so it's easy to edit. */
+const COURSEWORK =
+	'Algorithms · Data Structures · Discrete Mathematics · Full Stack Web Development · Logic Design & Computer Organization · Operating Systems · Intro to Artificial Intelligence · Programming Language Concepts · Computational Economics · Intro to Machine Learning · Probability Theory · Linear Algebra · Database Systems · Data Science Systems · Real Analysis I · Abstract Algebra · Computer Networks · Numerical Analysis';
+
+const courses = COURSEWORK.split('·').map((course) => course.trim());
 ---
 
 <BaseLayout title="About | Michael Frye" description="About Michael Frye: experience, education, and skills.">
-	<div class="stack gap-20">
-		<main class="wrapper about">
-			<Hero
-				title="About"
-				tagline="Thanks for stopping by. Read below to learn more about myself and my background."
-			>
-				<img
-					width="1553"
-					height="873"
-					src="/assets/at-work.jpg"
-					alt="Placeholder photo: replace with a photo of Michael"
-				/>
-			</Hero>
+	<main class="wrapper">
+		<div class="intro">
+			<PageHeader
+				eyebrow="About"
+				title="CS + Math, building AI systems."
+				lead="I'm a CS and Math student at Case Western, graduating in May 2027. Right now I'm the sole engineer on an AI platform for lease abstraction at Allegro. Linear algebra is the thread that runs through most of what I build."
+			/>
 
-			<section>
-				<h2 class="section-title">Experience</h2>
-				<div class="content">
+			<figure class="portrait rise">
+				{
+					HEADSHOT ? (
+						<img src={HEADSHOT.src} alt={HEADSHOT.alt} width="800" height="1000" loading="eager" />
+					) : (
+						// Placeholder until a real headshot is added in src/data/site.ts.
+						<div class="monogram" role="img" aria-label="Michael Frye">
+							MF
+						</div>
+					)
+				}
+			</figure>
+		</div>
+
+		<section class="about-section" aria-labelledby="highlights-heading">
+			<h2 id="highlights-heading" class="section-label reveal">Highlights</h2>
+			<div class="section-body">
+				<Highlights />
+			</div>
+		</section>
+
+		<section class="about-section" aria-labelledby="experience-heading">
+			<h2 id="experience-heading" class="section-label reveal">Experience</h2>
+			<div class="section-body reveal">
+				<article class="entry">
 					<header class="entry-header">
 						<h3>Allegro Real Estate Brokers &amp; Advisors</h3>
 						<p class="entry-meta">AI Engineer Intern · Cleveland, OH · May 2026 – Present</p>
 					</header>
 					<p>
 						At Allegro I'm the sole engineer behind an internal AI platform that automates lease
-						abstraction for the firm's brokers: it reads lease PDFs and pulls out the structured
-						data brokers used to transcribe by hand.
+						abstraction for the firm's brokers: it reads lease PDFs and pulls out the structured data
+						brokers used to transcribe by hand.
 					</p>
 					<p>
 						On top of that extraction layer, I built pgvector semantic search over Allegro's
-						historical lease corpus using Voyage AI embeddings, so brokers can surface comparable
-						deals and spot unusual clauses during review. I also wrote a custom MCP server over
-						Postgres that exposes the corpus to Claude Desktop, letting brokers query lease data in
-						plain English.
+						historical lease corpus using Voyage AI embeddings, so brokers can surface comparable deals
+						and spot unusual clauses during review. I also wrote a custom MCP server over Postgres
+						that exposes the corpus to Claude Desktop, letting brokers query lease data in plain
+						English.
 					</p>
 					<p>
-						I own the full stack end to end: FastAPI and PostgreSQL on the backend, Langfuse
-						tracing, concurrency controls and rate limiting, a 321-test suite, and deployment on
-						Render. I'm now extending the system into a lease admin hub with client-facing
-						dashboards built on Next.js, Supabase, and AWS.
+						I own the full stack end to end: FastAPI and PostgreSQL on the backend, Langfuse tracing,
+						concurrency controls and rate limiting, a 321-test suite, and deployment on Render. I'm
+						now extending the system into a lease admin hub with client-facing dashboards built on
+						Next.js, Supabase, and AWS.
 					</p>
-				</div>
-			</section>
-			<section>
-				<h2 class="section-title">Education</h2>
-				<div class="content">
+				</article>
+			</div>
+		</section>
+
+		<section class="about-section" aria-labelledby="education-heading">
+			<h2 id="education-heading" class="section-label reveal">Education</h2>
+			<div class="section-body reveal">
+				<article class="entry">
 					<header class="entry-header">
 						<h3>Case Western Reserve University</h3>
 						<p class="entry-meta">Cleveland, OH · Expected May 2027</p>
 					</header>
 					<p>B.S. in Computer Science, Secondary Major in Mathematics</p>
-					<h4 class="sub-title">Key Coursework</h4>
-					<p class="coursework">
-						Algorithms · Data Structures · Discrete Mathematics · Full Stack Web Development · Logic
-						Design &amp; Computer Organization · Operating Systems · Intro to Artificial Intelligence ·
-						Programming Language Concepts · Computational Economics · Intro to Machine Learning ·
-						Probability Theory · Linear Algebra · Database Systems · Data Science Systems · Real
-						Analysis I · Abstract Algebra · Computer Networks · Numerical Analysis
-					</p>
-				</div>
-			</section>
-			<section>
-				<h2 class="section-title">Skills</h2>
-				<div class="content">
-					<dl class="skills">
-						<dt>Languages &amp; Technologies</dt>
-						<dd>Python (NumPy, Pandas, Pydantic), Java, JavaScript, HTML/CSS, SQL</dd>
-						<dt>Web, Data &amp; Infrastructure</dt>
-						<dd>REST APIs, FastAPI, Flask, PostgreSQL, S3, automated data pipelines, Git/CI-CD</dd>
-						<dt>Practices &amp; Strengths</dt>
-						<dd>
-							DevOps, Agile/Scrum, autonomous end-to-end ownership, project coordination,
-							communication &amp; presentation, problem solving
-						</dd>
-					</dl>
-				</div>
-			</section>
-		</main>
+					<h4 class="sub-title">Key coursework</h4>
+					<ul class="courses" role="list">
+						{courses.map((course) => <li>{course}</li>)}
+					</ul>
+				</article>
+			</div>
+		</section>
 
-		<ContactCTA />
-	</div>
+		<section class="about-section" aria-labelledby="skills-heading">
+			<h2 id="skills-heading" class="section-label reveal">Skills</h2>
+			<div class="section-body reveal">
+				<dl class="skills">
+					<dt>Languages &amp; Technologies</dt>
+					<dd>Python (NumPy, Pandas, Pydantic), Java, JavaScript, HTML/CSS, SQL</dd>
+					<dt>Web, Data &amp; Infrastructure</dt>
+					<dd>REST APIs, FastAPI, Flask, PostgreSQL, S3, automated data pipelines, Git/CI-CD</dd>
+					<dt>Practices &amp; Strengths</dt>
+					<dd>
+						DevOps, Agile/Scrum, autonomous end-to-end ownership, project coordination, communication
+						&amp; presentation, problem solving
+					</dd>
+				</dl>
+			</div>
+		</section>
+	</main>
+
+	<ContactCTA />
 </BaseLayout>
 
 <style>
-	.about {
-		display: flex;
-		flex-direction: column;
-		gap: 3.5rem;
-	}
-
-	img {
-		margin-top: 1.5rem;
-		border-radius: 1.5rem;
-		box-shadow: var(--shadow-md);
-	}
-
-	section {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		color: var(--gray-200);
-	}
-
-	.section-title {
-		grid-column-start: 1;
-		font-size: var(--text-xl);
-		color: var(--gray-0);
-	}
-
-	.content {
-		grid-column: 2 / 4;
-	}
-
-	.content {
-		display: flex;
-		flex-direction: column;
+	/* ---- Intro: header + portrait ------------------------------------- */
+	.intro {
+		display: grid;
 		gap: 1rem;
+		align-items: end;
+		padding-bottom: var(--space-block);
+		border-bottom: 1px solid var(--color-border);
 	}
 
-	.entry-header h3 {
-		font-size: var(--text-lg);
-		color: var(--gray-0);
+	.portrait {
+		width: min(100%, 18rem);
+		aspect-ratio: 4 / 5;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
 	}
 
-	/* Role / location / dates line: smaller and dimmer so the org name leads */
-	.entry-meta {
-		font-size: var(--text-base);
-		color: var(--gray-300);
+	.portrait img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 
-	.sub-title {
-		font-size: var(--text-base);
-		color: var(--gray-0);
-		margin-top: 0.5rem;
+	.monogram {
+		display: grid;
+		place-items: center;
+		height: 100%;
+		background: radial-gradient(circle at 30% 20%, var(--color-accent-soft), transparent 70%);
+		font-size: var(--text-4xl);
+		font-weight: 700;
+		letter-spacing: -0.04em;
+		color: var(--color-text-subtle);
 	}
 
-	.coursework {
-		font-size: var(--text-base);
-		line-height: 1.7;
+	.rise {
+		animation: rise 900ms var(--ease-out-expo) 300ms both;
 	}
 
-	/* Definition list: label on top, values below — reads well at every width */
-	.skills dt {
-		color: var(--gray-0);
-		font-weight: 600;
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(0.75rem);
+		}
 	}
 
-	.skills dd {
-		margin: 0 0 1rem;
-	}
-
-	.content :global(a) {
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
-	}
-
-	.content :global(a:hover),
-	.content :global(a:focus) {
-		text-decoration-color: currentColor;
+	@media (prefers-reduced-motion: reduce) {
+		.rise {
+			animation: none;
+		}
 	}
 
 	@media (min-width: 50em) {
-		.about {
-			display: grid;
-			grid-template-columns: 1fr 60% 1fr;
+		.intro {
+			grid-template-columns: 1fr auto;
+			gap: 4rem;
 		}
 
-		.about > :global(:first-child) {
-			grid-column-start: 2;
+		/* Align the portrait with the bottom of the header text. Definite width:
+		   a percentage inside an `auto` grid column is circular and collapses. */
+		.portrait {
+			width: clamp(13rem, 10rem + 6vw, 18rem);
+			margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+		}
+	}
+
+	/* ---- Sections: label column + content column ---------------------- */
+	.about-section {
+		display: grid;
+		gap: 1.25rem;
+		padding-block: var(--space-block);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.about-section:last-of-type {
+		border-bottom: 0;
+	}
+
+	.section-label {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		font-weight: 400;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-text-subtle);
+	}
+
+	@media (min-width: 50em) {
+		.about-section {
+			grid-template-columns: 12rem 1fr;
+			gap: 3rem;
 		}
 
-		section {
-			display: contents;
-			font-size: var(--text-lg);
+		/* Label stays in view while a long section scrolls past. */
+		.section-label {
+			position: sticky;
+			top: 2rem;
+			align-self: start;
+			padding-top: 0.35rem;
+		}
+	}
+
+	.section-body {
+		max-width: 44rem;
+	}
+
+	/* ---- Entries ------------------------------------------------------- */
+	.entry {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		line-height: 1.7;
+		color: var(--color-text-muted);
+	}
+
+	.entry-header {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		margin-bottom: 0.25rem;
+	}
+
+	.entry-header h3 {
+		font-size: var(--text-xl);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+	}
+
+	.entry-meta {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--color-text-subtle);
+	}
+
+	.sub-title {
+		margin-top: 0.75rem;
+		font-size: var(--text-sm);
+		font-weight: 500;
+		letter-spacing: 0;
+		color: var(--color-text);
+	}
+
+	.courses {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.courses li {
+		padding: 0.3rem 0.65rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-sm);
+		font-size: var(--text-xs);
+		line-height: 1.4;
+		color: var(--color-text-muted);
+	}
+
+	/* ---- Skills: term / description grid -------------------------------- */
+	.skills {
+		display: grid;
+		gap: 0.4rem 2rem;
+	}
+
+	.skills dt {
+		font-weight: 500;
+		color: var(--color-text);
+	}
+
+	.skills dd {
+		margin: 0 0 1.25rem;
+		line-height: 1.7;
+		color: var(--color-text-muted);
+	}
+
+	@media (min-width: 40em) {
+		.skills {
+			grid-template-columns: 14rem 1fr;
+		}
+
+		.skills dd {
+			margin-bottom: 0.75rem;
 		}
 	}
 </style>

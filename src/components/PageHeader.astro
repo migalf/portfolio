@@ -1,0 +1,61 @@
+---
+/**
+ * Title block for inner pages (Work, About, project pages, 404).
+ * The homepage uses HomeHero instead.
+ */
+interface Props {
+	title: string;
+	eyebrow?: string;
+	lead?: string;
+}
+
+const { title, eyebrow, lead } = Astro.props;
+---
+
+<header class="page-header">
+	{eyebrow && <p class="eyebrow rise" style="--delay: 0">{eyebrow}</p>}
+	<h1 class="rise" style="--delay: 1">{title}</h1>
+	{lead && <p class="lead rise" style="--delay: 2">{lead}</p>}
+	<!-- Extra content under the title, e.g. project meta or a headshot. -->
+	<div class="rise" style="--delay: 3"><slot /></div>
+</header>
+
+<style>
+	.page-header {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		padding-block: clamp(3rem, 2rem + 5vw, 7rem) clamp(2rem, 1.5rem + 2vw, 3.5rem);
+	}
+
+	h1 {
+		max-width: 18ch;
+		font-size: var(--text-5xl);
+	}
+
+	.lead {
+		max-width: 42rem;
+		font-size: clamp(var(--text-md), 1rem + 0.4vw, var(--text-lg));
+		line-height: 1.65;
+		color: var(--color-text-muted);
+	}
+
+	/* Above-the-fold entrance; same motion language as the homepage hero. */
+	.rise {
+		animation: rise 800ms var(--ease-out-expo) both;
+		animation-delay: calc(var(--delay) * 80ms + 60ms);
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(0.6rem);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.rise {
+			animation: none;
+		}
+	}
+</style>

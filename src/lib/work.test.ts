@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import type { DisciplineId } from '../data/taxonomy';
-import { countByDiscipline, selectFeatured, sortByNewest } from './work';
+import { countByDiscipline, findNeighbors, selectFeatured, sortByNewest } from './work';
 
 /** Minimal stand-in for CollectionEntry<'work'>; helpers only read these fields. */
 interface FakeEntry {
@@ -65,5 +65,25 @@ describe('selectFeatured', () => {
 
 	test('returns everything available when there are fewer entries than the limit', () => {
 		expect(selectFeatured([OLD], 3).map((e) => e.id)).toEqual(['old']);
+	});
+});
+
+describe('findNeighbors', () => {
+	// Newest → oldest: newest-featured, new, mid, old
+	const all = [OLD, MID, NEW, NEWEST_FEATURED];
+
+	test('returns the next-newer and next-older entries by date', () => {
+		const { newer, older } = findNeighbors(all, 'new');
+		expect(newer?.id).toBe('newest-featured');
+		expect(older?.id).toBe('mid');
+	});
+
+	test('has no newer entry for the newest, and no older entry for the oldest', () => {
+		expect(findNeighbors(all, 'newest-featured').newer).toBeNull();
+		expect(findNeighbors(all, 'old').older).toBeNull();
+	});
+
+	test('returns nulls for an unknown id', () => {
+		expect(findNeighbors(all, 'missing')).toEqual({ newer: null, older: null });
 	});
 });

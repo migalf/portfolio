@@ -1,0 +1,82 @@
+---
+/** Three headline strengths, shown near the top of the About page. */
+
+interface Highlight {
+	readonly title: string;
+	readonly body: string;
+}
+
+const HIGHLIGHTS: readonly Highlight[] = [
+	{
+		title: 'AI Engineering',
+		body: 'Shipped a production LLM tool end to end: custom MCP server, pgvector semantic search, and a FastAPI + Postgres backend.',
+	},
+	{
+		title: 'Leadership',
+		body: 'Fraternity chapter president, and sole engineer owning a system from first commit to deployment.',
+	},
+	{
+		title: 'Quantitative Modeling',
+		body: 'CS + Math background in ML and probability. 1st place at the Cleveland Cavaliers analytics hackathon.',
+	},
+];
+---
+
+<ul class="highlights reveal-stagger" role="list">
+	{
+		HIGHLIGHTS.map(({ title, body }, index) => (
+			<li class="highlight">
+				<span class="index" aria-hidden="true">
+					{String(index + 1).padStart(2, '0')}
+				</span>
+				<h3>{title}</h3>
+				<p>{body}</p>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.highlights {
+		display: grid;
+		gap: 1rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.highlight {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+		padding: 1.5rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-surface);
+	}
+
+	/* Mono index numbers give the row an editorial, numbered-list rhythm. */
+	.index {
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--color-accent);
+	}
+
+	h3 {
+		margin-top: 0.5rem;
+		font-size: var(--text-lg);
+		font-weight: 500;
+		letter-spacing: -0.01em;
+	}
+
+	p {
+		font-size: var(--text-sm);
+		line-height: 1.65;
+		color: var(--color-text-muted);
+	}
+
+	@media (min-width: 50em) {
+		.highlights {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>
