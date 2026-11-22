@@ -1,0 +1,68 @@
+---
+interface Props {
+	/** id for the <h2>, so the parent <section> can use aria-labelledby. */
+	id: string;
+	title: string;
+	link?: { label: string; href: string };
+}
+
+const { id, title, link } = Astro.props;
+---
+
+<header class="section-header reveal">
+	<h2 id={id}>{title}</h2>
+	<span class="rule" aria-hidden="true"></span>
+	{
+		link && (
+			<a class="section-link" href={link.href}>
+				{link.label}
+				<span class="arrow" aria-hidden="true">→</span>
+			</a>
+		)
+	}
+</header>
+
+<style>
+	.section-header {
+		display: flex;
+		align-items: center;
+		gap: 1.25rem;
+		margin-bottom: var(--space-block);
+	}
+
+	h2 {
+		font-size: var(--text-xl);
+		font-weight: 500;
+		letter-spacing: -0.015em;
+		white-space: nowrap;
+	}
+
+	/* Hairline that stretches between title and link, editorial-style. */
+	.rule {
+		flex: 1;
+		height: 1px;
+		background: var(--color-border);
+	}
+
+	.section-link {
+		display: inline-flex;
+		gap: 0.35rem;
+		font-size: var(--text-sm);
+		color: var(--color-text-muted);
+		text-decoration: none;
+		white-space: nowrap;
+		transition: color var(--duration-fast) ease-out;
+	}
+
+	.section-link:hover {
+		color: var(--color-text);
+	}
+
+	.arrow {
+		transition: transform var(--duration-normal) var(--ease-out-expo);
+	}
+
+	.section-link:hover .arrow {
+		transform: translateX(3px);
+	}
+</style>

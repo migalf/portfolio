@@ -1,0 +1,158 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatMonthYear, isoDate } from '../lib/format';
+import AreaMeta from './AreaMeta.astro';
+
+interface Props {
+	project: CollectionEntry<'work'>;
+}
+
+/** Source images are 1472×871; declared so the browser reserves space (no layout shift). */
+const IMAGE_WIDTH = 1472;
+const IMAGE_HEIGHT = 871;
+
+const { project } = Astro.props;
+const { title, description, publishDate, img, img_alt, discipline, kind } = project.data;
+---
+
+<article class="featured-card">
+	<div class="media">
+		<img
+			src={img}
+			alt={img_alt ?? ''}
+			width={IMAGE_WIDTH}
+			height={IMAGE_HEIGHT}
+			loading="lazy"
+			decoding="async"
+		/>
+	</div>
+	<div class="body">
+		<AreaMeta discipline={discipline} kind={kind} />
+		<h3>
+			<a class="stretched-link" href={`/work/${project.id}/`}>{title}</a>
+		</h3>
+		<p class="description">{description}</p>
+		<time datetime={isoDate(publishDate)}>{formatMonthYear(publishDate)}</time>
+	</div>
+</article>
+
+<style>
+	.featured-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		overflow: hidden;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		transition:
+			border-color var(--duration-normal) ease-out,
+			transform var(--duration-normal) var(--ease-out-expo),
+			box-shadow var(--duration-normal) ease-out;
+	}
+
+	.featured-card:hover,
+	.featured-card:focus-within {
+		border-color: var(--color-border-strong);
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-lg);
+	}
+
+	.media {
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	/* Muted at rest, full color on hover: images support the text, not compete with it. */
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: grayscale(0.7) brightness(0.75);
+		transition:
+			filter var(--duration-normal) ease-out,
+			transform 600ms var(--ease-out-expo);
+	}
+
+	.featured-card:hover img,
+	.featured-card:focus-within img {
+		filter: none;
+		transform: scale(1.03);
+	}
+
+	.body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		flex: 1;
+		padding: 1.5rem 1.5rem 1.75rem;
+	}
+
+	h3 {
+		font-size: var(--text-xl);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		margin-top: 0.25rem;
+	}
+
+	.stretched-link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* Makes the whole card the click target while only the title is announced as a link. */
+	.stretched-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+
+	.stretched-link:focus-visible {
+		outline: none;
+	}
+
+	.stretched-link:focus-visible::after {
+		outline: 2px solid var(--color-accent);
+		outline-offset: -2px;
+		border-radius: var(--radius-lg);
+	}
+
+	.description {
+		font-size: var(--text-sm);
+		line-height: 1.65;
+		color: var(--color-text-muted);
+		/* Clamp so cards in a row stay a similar height. */
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	time {
+		margin-top: auto;
+		padding-top: 0.5rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--color-text-subtle);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.featured-card,
+		img {
+			transition: none;
+		}
+
+		.featured-card:hover,
+		.featured-card:focus-within {
+			transform: none;
+		}
+
+		.featured-card:hover img {
+			transform: none;
+		}
+	}
+</style>
