@@ -4,7 +4,7 @@ import Hero from '../components/Hero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="About | Jeanine White" description="About Jeanine White Lorem Ipsum">
+<BaseLayout title="About | Michael Frye" description="About Michael Frye: experience, education, and skills.">
 	<div class="stack gap-20">
 		<main class="wrapper about">
 			<Hero
@@ -15,44 +15,69 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 					width="1553"
 					height="873"
 					src="/assets/at-work.jpg"
-					alt="Jeanine White at work with a colleague"
+					alt="Placeholder photo: replace with a photo of Michael"
 				/>
 			</Hero>
 
 			<section>
-				<h2 class="section-title">Background</h2>
+				<h2 class="section-title">Experience</h2>
 				<div class="content">
+					<header class="entry-header">
+						<h3>Allegro Real Estate Brokers &amp; Advisors</h3>
+						<p class="entry-meta">AI Engineer Intern · Cleveland, OH · May 2026 – Present</p>
+					</header>
 					<p>
-						Lorem ipsum dolor sit amet, <a href="https://astro.build/">Astro</a> makes people happy.
-						Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Proin nibh nisl
-						condimentum id venenatis a condimentum vitae. Dapibus ultrices in iaculis nunc. Arcu
-						odio ut sem nulla pharetra diam sit amet. Diam quis enim lobortis scelerisque fermentum
-						dui faucibus in ornare.
+						At Allegro I'm the sole engineer behind an internal AI platform that automates lease
+						abstraction for the firm's brokers: it reads lease PDFs and pulls out the structured
+						data brokers used to transcribe by hand.
 					</p>
 					<p>
-						Arcu dui vivamus arcu felis bibendum ut tristique et egestas. Eget gravida cum sociis
-						natoque penatibus. Cras fermentum odio eu feugiat pretium nibh. Proin nibh nisl
-						condimentum id venenatis. Porta nibh venenatis cras sed felis eget velit. Id diam vel
-						quam elementum pulvinar etiam non.
+						On top of that extraction layer, I built pgvector semantic search over Allegro's
+						historical lease corpus using Voyage AI embeddings, so brokers can surface comparable
+						deals and spot unusual clauses during review. I also wrote a custom MCP server over
+						Postgres that exposes the corpus to Claude Desktop, letting brokers query lease data in
+						plain English.
 					</p>
 					<p>
-						Ultrices tincidunt arcu non sodales neque sodales ut. Sed enim ut sem viverra aliquet
-						eget sit amet. Lacus luctus accumsan tortor posuere ac ut consequat semper viverra.
-						Viverra accumsan in nisl nisi scelerisque eu ultrices. In massa tempor nec feugiat nisl
-						pretium fusce.
+						I own the full stack end to end: FastAPI and PostgreSQL on the backend, Langfuse
+						tracing, concurrency controls and rate limiting, a 321-test suite, and deployment on
+						Render. I'm now extending the system into a lease admin hub with client-facing
+						dashboards built on Next.js, Supabase, and AWS.
 					</p>
 				</div>
 			</section>
 			<section>
 				<h2 class="section-title">Education</h2>
 				<div class="content">
-					<p>Corporis voluptates tenetur laudantium.</p>
+					<header class="entry-header">
+						<h3>Case Western Reserve University</h3>
+						<p class="entry-meta">Cleveland, OH · Expected May 2027</p>
+					</header>
+					<p>B.S. in Computer Science, Secondary Major in Mathematics</p>
+					<h4 class="sub-title">Key Coursework</h4>
+					<p class="coursework">
+						Algorithms · Data Structures · Discrete Mathematics · Full Stack Web Development · Logic
+						Design &amp; Computer Organization · Operating Systems · Intro to Artificial Intelligence ·
+						Programming Language Concepts · Computational Economics · Intro to Machine Learning ·
+						Probability Theory · Linear Algebra · Database Systems · Data Science Systems · Real
+						Analysis I · Abstract Algebra · Computer Networks · Numerical Analysis
+					</p>
 				</div>
 			</section>
 			<section>
 				<h2 class="section-title">Skills</h2>
 				<div class="content">
-					<p>officia unde omnis</p>
+					<dl class="skills">
+						<dt>Languages &amp; Technologies</dt>
+						<dd>Python (NumPy, Pandas, Pydantic), Java, JavaScript, HTML/CSS, SQL</dd>
+						<dt>Web, Data &amp; Infrastructure</dt>
+						<dd>REST APIs, FastAPI, Flask, PostgreSQL, S3, automated data pipelines, Git/CI-CD</dd>
+						<dt>Practices &amp; Strengths</dt>
+						<dd>
+							DevOps, Agile/Scrum, autonomous end-to-end ownership, project coordination,
+							communication &amp; presentation, problem solving
+						</dd>
+					</dl>
 				</div>
 			</section>
 		</main>
@@ -89,6 +114,44 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 	.content {
 		grid-column: 2 / 4;
+	}
+
+	.content {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.entry-header h3 {
+		font-size: var(--text-lg);
+		color: var(--gray-0);
+	}
+
+	/* Role / location / dates line: smaller and dimmer so the org name leads */
+	.entry-meta {
+		font-size: var(--text-base);
+		color: var(--gray-300);
+	}
+
+	.sub-title {
+		font-size: var(--text-base);
+		color: var(--gray-0);
+		margin-top: 0.5rem;
+	}
+
+	.coursework {
+		font-size: var(--text-base);
+		line-height: 1.7;
+	}
+
+	/* Definition list: label on top, values below — reads well at every width */
+	.skills dt {
+		color: var(--gray-0);
+		font-weight: 600;
+	}
+
+	.skills dd {
+		margin: 0 0 1rem;
 	}
 
 	.content :global(a) {

@@ -1,7 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
+
 // Component Imports
 import CallToAction from '../components/CallToAction.astro';
+
 // Page section components
 import ContactCTA from '../components/ContactCTA.astro';
 import Grid from '../components/Grid.astro';
@@ -10,6 +12,7 @@ import Icon from '../components/Icon.astro';
 import Pill from '../components/Pill.astro';
 import PortfolioPreview from '../components/PortfolioPreview.astro';
 import Skills from '../components/Skills.astro';
+
 // Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -27,25 +30,25 @@ const projects = (await getCollection('work'))
 		<div class="wrapper stack gap-8 lg:gap-20">
 			<header class="hero">
 				<Hero
-					title="Hello, my name is Jeanine White"
-					tagline="I am a Creative Developer who is currently based in Portland, Oregon."
+					title="Hello, my name is Michael Frye"
+					tagline="I am a CS + Math student at Case Western Reserve University."
 					align="start"
 				>
 					<div class="roles">
 						<Pill>
-							<Icon icon="code" size="1.33em" /> Developer
+							<Icon icon="terminal-window" size="1.33em" /> AI Engineer
 						</Pill>
 						<Pill>
-							<Icon icon="microphone-stage" size="1.33em" /> Speaker
+							<Icon icon="code" size="1.33em" /> Full-Stack Developer
 						</Pill>
 						<Pill>
-							<Icon icon="pencil-line" size="1.33em" /> Writer
+							<Icon icon="strategy" size="1.33em" /> Data & ML
 						</Pill>
 					</div>
 				</Hero>
 
 				<img
-					alt="Jeanine White smiling in a red plaid shirt and tortoise shell glasses"
+					alt="Headshot of Michael Frye"
 					width="480"
 					height="620"
 					src="/assets/portrait.jpg"
@@ -59,7 +62,7 @@ const projects = (await getCollection('work'))
 			<section class="section with-background with-cta">
 				<header class="section-header stack gap-2 lg:gap-4">
 					<h3>Selected Work</h3>
-					<p>Take a look below at some of my featured work for clients from the past few years.</p>
+					<p>A few projects spanning machine learning, distributed computing, and infrastructure.</p>
 				</header>
 
 				<div class="gallery">
@@ -77,26 +80,6 @@ const projects = (await getCollection('work'))
 						View All
 						<Icon icon="arrow-right" size="1.2em" />
 					</CallToAction>
-				</div>
-			</section>
-
-			<section class="section with-background bg-variant">
-				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Mentions</h3>
-					<p>
-						I have been fortunate enough to receive praise for my work in several publications. Take
-						a look below to learn more.
-					</p>
-				</header>
-
-				<div class="gallery">
-					<Grid variant="small">
-						{['Medium', 'BuzzFeed', 'The Next Web', 'awwwards.', 'TechCrunch'].map((brand) => (
-							<li class="mention-card">
-								<p>{brand}</p>
-							</li>
-						))}
-					</Grid>
 				</div>
 			</section>
 		</main>
@@ -224,28 +207,6 @@ const projects = (await getCollection('work'))
 
 		.cta {
 			grid-area: cta;
-		}
-	}
-
-	/* ====================================================== */
-
-	.mention-card {
-		display: flex;
-		height: 7rem;
-		justify-content: center;
-		align-items: center;
-		text-align: center;
-		border: 1px solid var(--gray-800);
-		border-radius: 1.5rem;
-		color: var(--gray-300);
-		background: var(--gradient-subtle);
-		box-shadow: var(--shadow-sm);
-	}
-
-	@media (min-width: 50em) {
-		.mention-card {
-			border-radius: 1.5rem;
-			height: 9.5rem;
 		}
 	}
 </style>

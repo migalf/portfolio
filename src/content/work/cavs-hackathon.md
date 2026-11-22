@@ -1,0 +1,15 @@
+---
+title: Cavaliers Analytics Hackathon (1st Place)
+publishDate: 2026-11-09 00:00:00
+img: /assets/stock-1.jpg
+img_alt: Placeholder image, to be replaced with a screenshot of the Streamlit pricing dashboard
+description: |
+  Segmented Rocket Arena events by guest spending with K-means, then fed the groups into a
+  Monte Carlo simulation to recommend revenue-maximizing concession prices.
+tags:
+  - Machine Learning
+  - Python
+  - Streamlit
+---
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder: write up the problem, approach, and results here.
