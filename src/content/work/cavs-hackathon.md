@@ -6,6 +6,9 @@ img_alt: Placeholder image, to be replaced with a screenshot of the Streamlit pr
 description: |
   Segmented Rocket Arena events by guest spending with K-means, then fed the groups into a
   Monte Carlo simulation to recommend revenue-maximizing concession prices.
+discipline: ml
+kind: competition
+featured: true
 tags:
   - Machine Learning
   - Python

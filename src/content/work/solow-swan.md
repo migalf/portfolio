@@ -6,6 +6,9 @@ img_alt: Placeholder image, to be replaced with the capital-per-worker convergen
 description: |
   An object-oriented, discrete-time growth model that derives the capital steady state and
   simulates how savings rates trade off against long-run consumption.
+discipline: math
+kind: project
+featured: false
 tags:
   - Python
   - NumPy

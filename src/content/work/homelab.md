@@ -6,6 +6,9 @@ img_alt: Placeholder image, to be replaced with a network diagram of the homelab
 description: |
   Self-hosted infrastructure on Proxmox: pfSense routing and firewall, reverse-proxied services
   with wildcard SSL, and a WireGuard VPN for remote access.
+discipline: infra
+kind: project
+featured: false
 tags:
   - Networking
   - Linux

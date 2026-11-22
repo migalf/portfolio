@@ -6,6 +6,9 @@ img_alt: Placeholder image, to be replaced with the speedup-curve chart from the
 description: |
   Benchmarked four classifiers trained on 922K CDC BRFSS records with a PySpark distributed
   inference pipeline on the university HPC cluster, and diagnosed why each one scaled differently.
+discipline: systems
+kind: research
+featured: true
 tags:
   - PySpark
   - XGBoost
