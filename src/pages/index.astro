@@ -7,9 +7,8 @@ import CallToAction from '../components/CallToAction.astro';
 // Page section components
 import ContactCTA from '../components/ContactCTA.astro';
 import Grid from '../components/Grid.astro';
-import Hero from '../components/Hero.astro';
+import HomeHero from '../components/HomeHero.astro';
 import Icon from '../components/Icon.astro';
-import Pill from '../components/Pill.astro';
 import PortfolioPreview from '../components/PortfolioPreview.astro';
 import Skills from '../components/Skills.astro';
 
@@ -26,35 +25,16 @@ const projects = (await getCollection('work'))
 ---
 
 <BaseLayout>
+	<HomeHero
+		eyebrow="CS + Math · Case Western Reserve · '27"
+		title="Hi, I'm Michael Frye."
+		intro="Linear algebra is what pulled me back into math. I've followed it into machine learning, AI systems, and a little quant, and this is where I keep what I've built along the way."
+		primary={{ label: 'See my work', href: '/work/' }}
+		secondary={{ label: 'About me', href: '/about/' }}
+	/>
+
 	<div class="stack gap-20 lg:gap-48">
 		<div class="wrapper stack gap-8 lg:gap-20">
-			<header class="hero">
-				<Hero
-					title="Hello, my name is Michael Frye"
-					tagline="I am a CS + Math student at Case Western Reserve University."
-					align="start"
-				>
-					<div class="roles">
-						<Pill>
-							<Icon icon="terminal-window" size="1.33em" /> AI Engineer
-						</Pill>
-						<Pill>
-							<Icon icon="code" size="1.33em" /> Full-Stack Developer
-						</Pill>
-						<Pill>
-							<Icon icon="strategy" size="1.33em" /> Data & ML
-						</Pill>
-					</div>
-				</Hero>
-
-				<img
-					alt="Headshot of Michael Frye"
-					width="480"
-					height="620"
-					src="/assets/portrait.jpg"
-				/>
-			</header>
-
 			<Skills />
 		</div>
 
@@ -89,48 +69,6 @@ const projects = (await getCollection('work'))
 </BaseLayout>
 
 <style>
-	.hero {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 2rem;
-	}
-
-	.roles {
-		display: none;
-	}
-
-	.hero img {
-		aspect-ratio: 5 / 4;
-		object-fit: cover;
-		object-position: top;
-		border-radius: 1.5rem;
-		box-shadow: var(--shadow-md);
-	}
-
-	@media (min-width: 50em) {
-		.hero {
-			display: grid;
-			grid-template-columns: 6fr 4fr;
-			padding-inline: 2.5rem;
-			gap: 3.75rem;
-		}
-
-		.roles {
-			margin-top: 0.5rem;
-			display: flex;
-			gap: 0.5rem;
-		}
-
-		.hero img {
-			aspect-ratio: 3 / 4;
-			border-radius: 4.5rem;
-			object-fit: cover;
-		}
-	}
-
-	/* ====================================================== */
-
 	.section {
 		display: grid;
 		gap: 2rem;

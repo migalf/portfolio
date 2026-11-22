@@ -1,0 +1,156 @@
+---
+import HeroField from './HeroField.astro';
+
+interface HeroLink {
+	label: string;
+	href: string;
+}
+
+interface Props {
+	eyebrow: string;
+	title: string;
+	intro: string;
+	primary: HeroLink;
+	secondary?: HeroLink;
+}
+
+const { eyebrow, title, intro, primary, secondary } = Astro.props;
+---
+
+<section class="home-hero" aria-labelledby="home-hero-title">
+	<HeroField />
+
+	<div class="hero-content">
+		<p class="eyebrow rise" style="--delay: 0">{eyebrow}</p>
+		<h1 id="home-hero-title" class="rise" style="--delay: 1">{title}</h1>
+		<p class="intro rise" style="--delay: 2">{intro}</p>
+		<div class="actions rise" style="--delay: 3">
+			<a class="action primary" href={primary.href}>
+				{primary.label}
+				<span class="arrow" aria-hidden="true">→</span>
+			</a>
+			{
+				secondary && (
+					<a class="action secondary" href={secondary.href}>
+						{secondary.label}
+					</a>
+				)
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.home-hero {
+		position: relative;
+		/* Keeps the canvas's z-index: -1 inside this section. */
+		isolation: isolate;
+		display: grid;
+		place-items: center;
+		min-height: min(100svh, 60rem);
+		/* Slide up under the transparent nav so the field fills the top of the page. */
+		margin-top: calc(-1 * var(--nav-height));
+		padding: calc(var(--nav-height) + 2rem) clamp(1.25rem, 0.5rem + 3vw, 2.5rem) 6rem;
+		overflow: hidden;
+		text-align: center;
+	}
+
+	.hero-content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		max-width: 46rem;
+	}
+
+	.eyebrow {
+		margin-bottom: 1.5rem;
+	}
+
+	h1 {
+		font-size: var(--text-5xl);
+	}
+
+	.intro {
+		max-width: 38rem;
+		margin-top: 1.75rem;
+		font-size: clamp(var(--text-base), 0.9rem + 0.4vw, var(--text-lg));
+		line-height: 1.7;
+		color: var(--color-text-muted);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 1rem 1.75rem;
+		margin-top: 2.5rem;
+	}
+
+	.action {
+		font-size: var(--text-sm);
+		font-weight: 500;
+		text-decoration: none;
+		transition:
+			color var(--duration-fast) ease-out,
+			background-color var(--duration-fast) ease-out,
+			border-color var(--duration-fast) ease-out;
+	}
+
+	.primary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.7rem 1.25rem;
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius-pill);
+		background: rgb(255 255 255 / 0.04);
+		/* Frosted backing so the pill reads over the moving field. */
+		backdrop-filter: blur(8px);
+		color: var(--color-text);
+	}
+
+	.primary:hover {
+		border-color: var(--color-accent);
+		background: var(--color-accent-soft);
+	}
+
+	.primary:active {
+		transform: translateY(1px);
+	}
+
+	.arrow {
+		transition: transform var(--duration-normal) var(--ease-out-expo);
+	}
+
+	.primary:hover .arrow {
+		transform: translateX(3px);
+	}
+
+	.secondary {
+		color: var(--color-text-muted);
+	}
+
+	.secondary:hover {
+		color: var(--color-text);
+	}
+
+	/* Entrance: above the fold, so CSS keyframes rather than the scroll observer. */
+	.rise {
+		animation: rise 900ms var(--ease-out-expo) both;
+		animation-delay: calc(var(--delay) * 90ms + 100ms);
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(0.75rem);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.rise {
+			animation: none;
+		}
+	}
+</style>

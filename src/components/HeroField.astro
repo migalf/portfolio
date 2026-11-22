@@ -1,0 +1,96 @@
+---
+/**
+ * Decorative background for the homepage hero: a vector field driven by
+ * dx/dt = A·x (see src/scripts/hero-field.ts). Fills its nearest positioned
+ * ancestor. The caption is rendered server-side from the first regime so it
+ * isn't empty before JS runs.
+ */
+import { classify, eigenvalues, formatEigenvalues, REGIME_LABELS } from '../lib/linalg';
+import { FIELD_SCHEDULE } from '../scripts/hero-field';
+
+const initial = FIELD_SCHEDULE.regimes[0]!;
+const initialRegime = REGIME_LABELS[classify(initial)];
+const initialEigen = formatEigenvalues(eigenvalues(initial));
+---
+
+<div class="hero-field" aria-hidden="true">
+	<canvas class="field-canvas" data-hero-field></canvas>
+	<div class="field-vignette"></div>
+
+	<div class="wrapper field-caption-row">
+		<p class="field-caption" data-hero-caption>
+			<span class="equation">dx/dt = Ax</span>
+			<span class="sep">·</span>
+			<span data-regime>{initialRegime}</span>
+			<span class="sep">·</span>
+			<span data-eigen class="eigen">{initialEigen}</span>
+		</p>
+	</div>
+</div>
+
+<script>
+	import { mountHeroField } from '../scripts/hero-field';
+
+	const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-field]');
+	const caption = document.querySelector<HTMLElement>('[data-hero-caption]');
+	if (canvas) mountHeroField(canvas, caption);
+</script>
+
+<style>
+	.hero-field {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+	}
+
+	.field-canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		/* Fade the field out toward the bottom so it melts into the page. */
+		mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+	}
+
+	/* Darkens the center so headline text stays readable over moving lines. */
+	.field-vignette {
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(
+			ellipse 42% 38% at 50% 50%,
+			rgb(10 10 10 / 0.85) 0%,
+			rgb(10 10 10 / 0.5) 55%,
+			transparent 100%
+		);
+	}
+
+	.field-caption-row {
+		position: absolute;
+		inset-inline: 0;
+		bottom: 1.75rem;
+	}
+
+	.field-caption {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.6rem;
+		font-family: var(--font-mono);
+		font-size: var(--text-xs);
+		color: var(--color-text-subtle);
+	}
+
+	.equation {
+		color: var(--color-accent);
+	}
+
+	/* Fixed width so the line doesn't jitter as digits change. */
+	.eigen {
+		font-variant-numeric: tabular-nums;
+		min-width: 22ch;
+	}
+
+	.sep {
+		opacity: 0.5;
+	}
+</style>
