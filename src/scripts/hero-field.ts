@@ -157,6 +157,25 @@ function updateCaption(caption: HTMLElement | null, A: Mat2): void {
 	if (eigenEl && eigenEl.textContent !== eigen) eigenEl.textContent = eigen;
 }
 
+/** Longest we'll wait for an idle period before starting anyway. */
+const IDLE_TIMEOUT_MS = 1500;
+
+/**
+ * Runs `callback` after the window `load` event, during the next idle period.
+ * requestIdleCallback isn't in every Safari version, so fall back to a timeout.
+ */
+function whenIdle(callback: () => void): void {
+	const schedule = (): void => {
+		if ('requestIdleCallback' in window) {
+			window.requestIdleCallback(callback, { timeout: IDLE_TIMEOUT_MS });
+		} else {
+			setTimeout(callback, 200);
+		}
+	};
+	if (document.readyState === 'complete') schedule();
+	else window.addEventListener('load', schedule, { once: true });
+}
+
 /* ==========================================================================
    Mount
    ========================================================================== */
@@ -328,6 +347,7 @@ export function mountHeroField(canvas: HTMLCanvasElement, caption: HTMLElement |
 	resizeObserver.observe(canvas);
 
 	if (prefersReducedMotion) {
+		canvas.dataset.ready = 'true';
 		return () => resizeObserver.disconnect();
 	}
 
@@ -336,9 +356,18 @@ export function mountHeroField(canvas: HTMLCanvasElement, caption: HTMLElement |
 		if (entry?.isIntersecting) start();
 		else stop();
 	});
-	visibilityObserver.observe(canvas);
+
+	// Don't compete with first render: begin once the page has loaded and the main
+	// thread is idle. data-ready lets CSS fade the canvas in (compositor-only).
+	let cancelled = false;
+	whenIdle(() => {
+		if (cancelled) return;
+		canvas.dataset.ready = 'true';
+		visibilityObserver.observe(canvas);
+	});
 
 	return () => {
+		cancelled = true;
 		stop();
 		resizeObserver.disconnect();
 		visibilityObserver.disconnect();

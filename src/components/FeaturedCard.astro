@@ -5,14 +5,20 @@ import AreaMeta from './AreaMeta.astro';
 
 interface Props {
 	project: CollectionEntry<'work'>;
+	/** Load the image immediately. Set for cards likely to be the page's LCP element. */
+	eager?: boolean;
+	/** 3 under a section <h2> (homepage); 2 directly under the page <h1> (Work page). */
+	headingLevel?: 2 | 3;
 }
 
 /** Source images are 1472×871; declared so the browser reserves space (no layout shift). */
 const IMAGE_WIDTH = 1472;
 const IMAGE_HEIGHT = 871;
 
-const { project } = Astro.props;
+const { project, eager = false, headingLevel = 3 } = Astro.props;
 const { title, description, publishDate, img, img_alt, discipline, kind } = project.data;
+// Dynamic tag keeps the document outline valid wherever the card is used.
+const Heading = `h${headingLevel}` as const;
 ---
 
 <article class="featured-card">
@@ -22,15 +28,16 @@ const { title, description, publishDate, img, img_alt, discipline, kind } = proj
 			alt={img_alt ?? ''}
 			width={IMAGE_WIDTH}
 			height={IMAGE_HEIGHT}
-			loading="lazy"
+			loading={eager ? "eager" : "lazy"}
+			fetchpriority={eager ? "high" : "auto"}
 			decoding="async"
 		/>
 	</div>
 	<div class="body">
 		<AreaMeta discipline={discipline} kind={kind} />
-		<h3>
+		<Heading class="card-title">
 			<a class="stretched-link" href={`/work/${project.id}/`}>{title}</a>
-		</h3>
+		</Heading>
 		<p class="description">{description}</p>
 		<time datetime={isoDate(publishDate)}>{formatMonthYear(publishDate)}</time>
 	</div>
@@ -91,7 +98,7 @@ const { title, description, publishDate, img, img_alt, discipline, kind } = proj
 		padding: 1.5rem 1.5rem 1.75rem;
 	}
 
-	h3 {
+	.card-title {
 		font-size: var(--text-xl);
 		font-weight: 700;
 		letter-spacing: -0.02em;

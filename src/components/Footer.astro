@@ -9,6 +9,7 @@ const currentYear = new Date().getFullYear();
 		<div class="identity">
 			<p class="name">{SITE_NAME}</p>
 			<p class="tagline">CS + Math · Case Western Reserve University</p>
+			<p class="copyright">© {currentYear}</p>
 		</div>
 
 		<nav class="footer-links" aria-label="Footer">
@@ -35,11 +36,6 @@ const currentYear = new Date().getFullYear();
 				}
 			</ul>
 		</nav>
-
-		<p class="meta">
-			<span>© {currentYear}</span>
-			<span>Built with <a href="https://astro.build/">Astro</a> in Cleveland, OH</span>
-		</p>
 	</div>
 </footer>
 
@@ -102,46 +98,21 @@ const currentYear = new Date().getFullYear();
 		color: var(--color-accent);
 	}
 
-	.meta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.5rem;
+	.copyright {
+		margin-top: 1rem;
 		font-family: var(--font-mono);
 		font-size: var(--text-xs);
 		color: var(--color-text-subtle);
 	}
 
-	.meta a {
-		color: inherit;
-	}
-
-	.meta a:hover {
-		color: var(--color-text);
-	}
-
 	@media (min-width: 50em) {
 		.footer-inner {
 			grid-template-columns: 1fr auto;
-			grid-template-areas:
-				'identity links'
-				'meta meta';
 			align-items: start;
 		}
 
-		.identity {
-			grid-area: identity;
-		}
-
 		.footer-links {
-			grid-area: links;
 			gap: 4rem;
-		}
-
-		.meta {
-			grid-area: meta;
-			justify-content: space-between;
-			padding-top: 1.5rem;
-			border-top: 1px solid var(--color-border);
 		}
 	}
 </style>

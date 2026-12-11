@@ -51,6 +51,13 @@ const initialEigen = formatEigenvalues(eigenvalues(initial));
 		height: 100%;
 		/* Fade the field out toward the bottom so it melts into the page. */
 		mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+		/* Hidden until the script starts it after load (see whenIdle in hero-field.ts). */
+		opacity: 0;
+		transition: opacity 1.2s ease-out;
+	}
+
+	.field-canvas[data-ready] {
+		opacity: 1;
 	}
 
 	/* Darkens the center so headline text stays readable over moving lines. */

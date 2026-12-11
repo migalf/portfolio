@@ -6,6 +6,9 @@ import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { sortByNewest } from '../lib/work';
 
+/** Cards in the first (above-the-fold) row get eager image loading. */
+const EAGER_CARDS = 2;
+
 const projects = sortByNewest(await getCollection('work'));
 const countLabel = `${projects.length} ${projects.length === 1 ? 'project' : 'projects'}`;
 ---
@@ -23,9 +26,10 @@ const countLabel = `${projects.length} ${projects.length === 1 ? 'project' : 'pr
 
 		<ul class="work-grid reveal-stagger" role="list">
 			{
-				projects.map((project) => (
+				projects.map((project, index) => (
 					<li>
-						<FeaturedCard project={project} />
+						{/* First row is above the fold on desktop, so load it eagerly (LCP). */}
+						<FeaturedCard project={project} headingLevel={2} eager={index < EAGER_CARDS} />
 					</li>
 				))
 			}

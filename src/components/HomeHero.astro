@@ -104,9 +104,10 @@ const { eyebrow, title, intro, primary, secondary } = Astro.props;
 		padding: 0.7rem 1.25rem;
 		border: 1px solid var(--color-border-strong);
 		border-radius: var(--radius-pill);
-		background: rgb(255 255 255 / 0.04);
-		/* Frosted backing so the pill reads over the moving field. */
-		backdrop-filter: blur(8px);
+		/* Solid-ish backing so the pill reads over the moving field. Not
+		   backdrop-filter: blurring a canvas that repaints every frame forces a
+		   re-blur every frame (Lighthouse flagged this as main-thread cost). */
+		background: rgb(10 10 10 / 0.72);
 		color: var(--color-text);
 	}
 
