@@ -1,0 +1,13 @@
+{
+	// Static-assets-only Worker: no server code, Cloudflare serves ./dist from its edge.
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "portfolio",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./dist",
+		// Serve Astro's generated dist/404.html (with a 404 status) for unknown paths.
+		"not_found_handling": "404-page"
+	},
+	// Attach the hostname directly; Cloudflare creates the DNS record and TLS cert.
+	"routes": [{ "pattern": "www.m1gal.dev", "custom_domain": true }]
+}
