@@ -245,6 +245,28 @@ const { newer, older } = findNeighbors(all, entry.id);
 		background: none;
 	}
 
+	/* display: block lets a wide table scroll on its own instead of the page. */
+	.prose :global(table) {
+		display: block;
+		overflow-x: auto;
+		border-collapse: collapse;
+		font-size: var(--text-sm);
+		line-height: 1.5;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.prose :global(th),
+	.prose :global(td) {
+		padding: 0.6rem 1.25rem 0.6rem 0;
+		border-bottom: 1px solid var(--color-border);
+		text-align: left;
+	}
+
+	.prose :global(th) {
+		font-weight: 500;
+		color: var(--color-text);
+	}
+
 	.prose :global(img) {
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-md);
