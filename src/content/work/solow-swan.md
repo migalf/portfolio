@@ -1,5 +1,5 @@
 ---
-title: Solow-Swan Growth Model
+title: Solow-Swan
 publishDate: 2025-12-01 00:00:00
 img: /assets/work/solow-swan.png
 img_alt: Capital per worker converging to its steady state for saving rates of 15, 33 and 50 percent

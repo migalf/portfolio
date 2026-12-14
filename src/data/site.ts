@@ -13,7 +13,7 @@ export interface SocialLink extends NavLink {
 	icon: IconName;
 }
 
-export const SITE_NAME = 'Michael Frye';
+export const SITE_NAME = 'michael.frye';
 
 export interface Photo {
 	readonly src: string;

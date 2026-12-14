@@ -1,5 +1,5 @@
 ---
-title: Diabetes Risk Prediction at Scale
+title: Diabetes Prediction
 publishDate: 2026-05-01 00:00:00
 img: /assets/work/diabetes-pyspark.png
 img_alt: PySpark inference speedup versus serial Python at 1, 2 and 4 cores; only Random Forest passes the serial baseline
